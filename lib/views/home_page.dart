@@ -410,10 +410,13 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         separatorBuilder: (context, index) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final note = _filteredNotes[index];
-          return NoteCard(
-            note: note,
-            onTap: () => _openEditor(note: note),
-            onDelete: () => _deleteNote(note),
+          return SizedBox(
+            height: 120,
+            child: NoteCard(
+              note: note,
+              onTap: () => _openEditor(note: note),
+              onDelete: () => _deleteNote(note),
+            ),
           );
         },
       ),
